@@ -199,7 +199,6 @@ function formatTime(dateValue) {
     });
 }
 
-
 /* =====================================================
    4. LOCAL STORAGE
 ===================================================== */
@@ -217,7 +216,6 @@ function readStorage(key, fallback = null) {
     }
 }
 
-
 function writeStorage(key, value) {
     try {
         localStorage.setItem(key, value);
@@ -231,7 +229,6 @@ function writeStorage(key, value) {
     }
 }
 
-
 function removeStorage(key) {
     try {
         localStorage.removeItem(key);
@@ -240,7 +237,6 @@ function removeStorage(key) {
         console.warn("Storage removal failed:", error);
     }
 }
-
 
 function readJSON(key, fallback = []) {
     try {
@@ -252,7 +248,6 @@ function readJSON(key, fallback = []) {
         return fallback;
     }
 }
-
 
 /* =====================================================
    5. NAVIGATION
@@ -308,7 +303,6 @@ function showSection(sectionId) {
     });
 }
 
-
 document.addEventListener("click", event => {
     const button = event.target.closest("[data-section]");
 
@@ -333,7 +327,6 @@ getElement("menuToggle")?.addEventListener("click", () => {
     );
 });
 
-
 /* =====================================================
    6. DARK MODE
 ===================================================== */
@@ -352,7 +345,6 @@ function applyTheme(theme) {
 
     writeStorage(CONFIG.themeStorage, theme);
 }
-
 
 getElement("themeToggle")?.addEventListener("click", () => {
     const isDark = document.body.classList.contains("dark-mode");
@@ -386,11 +378,9 @@ function openSettings() {
     modal.classList.remove("hidden");
 }
 
-
 function closeSettings() {
     getElement("settingsModal")?.classList.add("hidden");
 }
-
 
 getElement("openSettings")?.addEventListener("click", openSettings);
 
@@ -402,7 +392,6 @@ getElement("settingsModal")?.addEventListener("click", event => {
         closeSettings();
     }
 });
-
 
 getElement("saveApiKey")?.addEventListener("click", async () => {
     const input = getElement("apiKeyInput");
@@ -452,7 +441,6 @@ getElement("saveApiKey")?.addEventListener("click", async () => {
     }
 });
 
-
 getElement("removeApiKey")?.addEventListener("click", () => {
     apiKey = "";
 
@@ -477,13 +465,11 @@ getElement("removeApiKey")?.addEventListener("click", () => {
     setText("conditionValue", "Unavailable");
 });
 
-
 document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
         closeSettings();
     }
 });
-
 
 /* =====================================================
    8. API REQUEST HELPER
@@ -3012,3 +2998,4 @@ document.addEventListener("DOMContentLoaded", () => {
 /* =====================================================
    END OF BILADTRACK SCRIPT
 ===================================================== */
+// Updated BiladTrack project
