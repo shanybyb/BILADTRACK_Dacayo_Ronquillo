@@ -5,8 +5,8 @@
    BILADTRACK - ADVANCED SOLAR DRYING MONITOR
    Weather API: OpenWeatherMap
    Map: Leaflet + OpenStreetMap
-   Primary Location Search: Photon
-   Backup Location Search: Nominatim
+   Primary Location Search: Photon.
+   Backup Location Search: Nominatim.
 ===================================================== */
 
 const CONFIG = {
