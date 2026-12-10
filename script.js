@@ -9,11 +9,6 @@
    Backup Location Search: Nominatim
 ===================================================== */
 
-
-/* =====================================================
-   1. CONFIGURATION
-===================================================== */
-
 const CONFIG = {
     weatherURL: "https://api.openweathermap.org/data/2.5",
 
@@ -32,7 +27,6 @@ const CONFIG = {
     requestTimeout: 15000
 };
 
-
 const PRESET_LOCATIONS = [
     { name: "Davao City", lat: 7.1907, lon: 125.4553 },
     { name: "Cagayan de Oro", lat: 8.4542, lon: 124.6319 },
@@ -45,7 +39,6 @@ const PRESET_LOCATIONS = [
     { name: "Malaybalay City", lat: 8.1575, lon: 125.1278 }
 ];
 
-
 /*
    Preliminary screening ranges for educational
    weather guidance only.
@@ -53,7 +46,6 @@ const PRESET_LOCATIONS = [
    These are not scientifically validated
    crop-drying standards.
 */
-
 const CROP_GUIDE = {
     Rice: {
         minTemp: 25,
