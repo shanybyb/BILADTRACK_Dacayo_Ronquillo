@@ -8,7 +8,6 @@
    Primary Location Search: Photon.
    Backup Location Search: Nominatim.
 ===================================================== */
-
 const CONFIG = {
     weatherURL: "https://api.openweathermap.org/data/2.5",
 
@@ -38,7 +37,6 @@ const PRESET_LOCATIONS = [
     { name: "Ozamiz City", lat: 8.4822, lon: 123.8044 },
     { name: "Malaybalay City", lat: 8.1575, lon: 125.1278 }
 ];
-
 /*
    Preliminary screening ranges for educational
    weather guidance only.
