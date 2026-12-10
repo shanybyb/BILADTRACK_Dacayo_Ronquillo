@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#176b45">
+    <meta name="description" content="BILADTRACK - Solar Drying Location and Weather Monitoring System">
+
+    <title>BILADTRACK | Solar Drying Monitor</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+
+<!-- Leaflet CSS -->
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<!-- Leaflet JavaScript -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Your JavaScript -->
+<script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="#" class="brand" data-section="dashboard">
+        <span class="brand-icon">☀️</span>
+        <span>
+            <strong>BILADTRACK</strong>
+            <small>SOLAR DRYING MONITOR</small>
+        </span>
+    </a>
+
+    <button id="menuToggle" class="menu-toggle" aria-label="Open navigation">☰</button>
+
+    <nav id="navLinks">
+        <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="mapSection">Farm Map</button>
+        <button class="nav-btn" data-section="forecastSection">Forecast</button>
+        <button class="nav-btn" data-section="analysisSection">Drying Analysis</button>
+        <button class="nav-btn" data-section="historySection">History</button>
+        <button class="nav-btn" data-section="guideSection">Farmer Guide</button>
+    </nav>
+
+    <div class="top-actions">
+        <button id="themeToggle" class="icon-btn" title="Toggle dark mode">🌙</button>
+        <button id="openSettings" class="icon-btn" title="API settings">⚙️</button>
+    </div>
+</header>
+
+
+<main>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="section active">
+
+        <div class="welcome-row">
+            <div>
+                <span class="eyebrow">AGRICULTURAL WEATHER INTELLIGENCE</span>
+                <h1>Good day, Farmer! 🌱</h1>
+                <p>Monitor local weather and make better solar drying decisions.</p>
+            </div>
+
+            <div class="date-card">
+                <span>Today</span>
+                <strong id="todayDate">Loading date...</strong>
+                <small id="lastUpdated">Waiting for weather data</small>
+            </div>
+        </div>
+
+
+        <div class="hero-panel">
+            <div>
+                <span class="hero-tag">SMART FARM WEATHER MONITORING</span>
+                <h2>Know the weather.<br>Plan your drying.</h2>
+                <p>
+                    Check conditions around your barangay, monitor rainfall,
+                    and find more suitable times to dry your agricultural products.
+                </p>
+                <button class="btn btn-white" data-section="mapSection">
+                    📍 Select My Location
+                </button>
+            </div>
+            <div class="hero-art">🌾</div>
+        </div>
+
+
+        <div class="section-heading">
+            <div>
+                <h2>Current Weather</h2>
+                <p id="currentLocationName">Selected location: Davao City</p>
+            </div>
+            <button id="refreshWeather" class="btn btn-outline">↻ Refresh</button>
+        </div>
+
+
+        <div id="weatherStatus" class="status-line" role="status" aria-live="polite">
+            Add your API key to load weather information.
+        </div>
+
+
+        <div class="weather-grid">
+
+            <article class="weather-card">
+                <div class="weather-card-top">
+                    <span>Temperature</span>
+                    <span class="weather-icon">🌡️</span>
+                </div>
+                <strong id="temperatureValue">--°C</strong>
+                <small>Current air temperature</small>
+            </article>
+
+            <article class="weather-card">
+                <div class="weather-card-top">
+                    <span>Humidity</span>
+                    <span class="weather-icon">💧</span>
+                </div>
+                <strong id="humidityValue">--%</strong>
+                <small>Relative humidity</small>
+            </article>
+
+            <article class="weather-card">
+                <div class="weather-card-top">
+                    <span>Rainfall</span>
+                    <span class="weather-icon">🌧️</span>
+                </div>
+                <strong id="rainValue">-- mm</strong>
+                <small>Recent reported rainfall</small>
+            </article>
+
+            <article class="weather-card">
+                <div class="weather-card-top">
+                    <span>Wind Speed</span>
+                    <span class="weather-icon">💨</span>
+                </div>
+                <strong id="windValue">-- km/h</strong>
+                <small>Current wind speed</small>
+            </article>
+
+            <article class="weather-card">
+                <div class="weather-card-top">
+                    <span>Cloud Cover</span>
+                    <span class="weather-icon">☁️</span>
+                </div>
+                <strong id="cloudValue">--%</strong>
+                <small>Sky cloud coverage</small>
+            </article>
+
+            <article class="weather-card highlight-card">
+                <div class="weather-card-top">
+                    <span>Sunlight Estimate</span>
+                    <span class="weather-icon">☀️</span>
+                </div>
+                <strong id="sunlightValue">--</strong>
+                <small>Estimated from cloud cover, not a solar sensor</small>
+            </article>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Weather Condition</h3>
+                        <p>Current local conditions</p>
+                    </div>
+                    <span id="conditionIcon" class="large-weather-icon">🌤️</span>
+                </div>
+
+                <h2 id="conditionValue">Waiting for data</h2>
+                <p id="conditionDescription" class="muted">
+                    Weather information will appear here.
+                </p>
+                <div class="mini-details">
+                    <span>Feels like <strong id="feelsLikeValue">--°C</strong></span>
+                    <span>Pressure <strong id="pressureValue">-- hPa</strong></span>
+                </div>
+            </article>
+
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Drying Weather Alert</h3>
+                        <p>Weather-based reminders</p>
+                    </div>
+                    <span>🔔</span>
+                </div>
+
+                <div id="weatherAlerts" class="alert-list">
+                    <div class="empty-state">Weather alerts will appear here.</div>
+                </div>
+            </article>
+
+        </div>
+
+
+        <div class="section-heading">
+            <div>
+                <h2>Saved Farm Locations</h2>
+                <p>Quick access to your favorite drying areas.</p>
+            </div>
+            <button class="btn btn-outline" data-section="mapSection">Manage Locations</button>
+        </div>
+
+        <div id="favoriteLocations" class="favorite-grid">
+            <div class="empty-state">No saved locations yet.</div>
+        </div>
+
+    </section>
+
+
+
+    <!-- FARM MAP -->
+    <section id="mapSection" class="section">
+
+        <div class="section-heading page-heading">
+            <div>
+                <span class="eyebrow">LOCATION MONITORING</span>
+                <h1>Interactive Map</h1>
+                <p>Search your barangay, choose a result, and click your actual drying area.</p>
+            </div>
+        </div>
+
+
+        <div class="panel search-panel">
+            <label for="locationSearch">Search barangay, municipality, or city</label>
+
+            <div class="search-row">
+                <input
+                    id="locationSearch"
+                    type="search"
+                    placeholder="Example: Manolo Fortich, Bukidnon"
+                    autocomplete="off"
+                    maxlength="120">
+
+                <button id="searchLocation" class="btn btn-primary">
+                    🔍 Search
+                </button>
+            </div>
+
+            <div id="searchResults" class="search-results"></div>
+
+            <p id="mapStatus" class="hint" aria-live="polite">
+                Search for your area. Select a result, then click the exact drying spot on the map.
+            </p>
+        </div>
+
+
+        <div class="map-toolbar">
+            <div>
+                <strong>Map View</strong>
+                <small id="mapLocationLabel">Mindanao, Philippines</small>
+            </div>
+
+            <div class="toolbar-actions">
+                <button id="roadLayerBtn" class="btn btn-small btn-primary">Road Map</button>
+                <button id="satelliteLayerBtn" class="btn btn-small btn-outline">Satellite</button>
+                <button id="cancelMapSelection" class="btn btn-small btn-outline">Cancel Selection</button>
+            </div>
+        </div>
+
+
+        <div class="map-wrapper">
+            <div id="mapContainer" aria-label="Interactive farm location map"></div>
+        </div>
+
+
+        <div class="map-help">
+            <span>🟢 Candidate location</span>
+            <span>📍 Your selected drying area</span>
+            <span>🗺️ Map data © OpenStreetMap contributors</span>
+        </div>
+
+
+        <div class="dashboard-grid map-bottom-grid">
+
+            <article class="panel">
+                <h3>Selected Drying Area</h3>
+                <h2 id="selectedLocationName">No location selected</h2>
+                <p id="selectedLocationAddress" class="muted">
+                    Search and click a point on the map to select your farm.
+                </p>
+
+                <div class="button-row">
+                    <button id="saveFavorite" class="btn btn-primary" disabled>
+                        ☆ Save Favorite
+                    </button>
+                    <button id="analyzeSelected" class="btn btn-outline" disabled>
+                        Analyze Weather
+                    </button>
+                    <button id="clearSelected" class="btn btn-danger-outline">
+                        Clear
+                    </button>
+                </div>
+            </article>
+
+
+            <article class="panel">
+                <h3>Quick Location</h3>
+                <label for="presetLocation">Choose a Mindanao location</label>
+                <select id="presetLocation">
+                    <option value="">Select a location</option>
+                    <option value="7.1907,125.4553|Davao City">Davao City</option>
+                    <option value="8.4542,124.6319|Cagayan de Oro">Cagayan de Oro</option>
+                    <option value="6.1164,125.1716|General Santos City">General Santos City</option>
+                    <option value="6.9214,122.0790|Zamboanga City">Zamboanga City</option>
+                    <option value="7.2047,124.2310|Cotabato City">Cotabato City</option>
+                    <option value="8.9495,125.5406|Butuan City">Butuan City</option>
+                    <option value="7.4478,125.8094|Tagum City">Tagum City</option>
+                    <option value="8.4822,123.8044|Ozamiz City">Ozamiz City</option>
+                    <option value="8.1575,125.1278|Malaybalay City">Malaybalay City</option>
+                </select>
+                <p class="hint">This is a quick starting point. You can still select a more exact farm location on the map.</p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FORECAST -->
+    <section id="forecastSection" class="section">
+
+        <div class="section-heading page-heading">
+            <div>
+                <span class="eyebrow">WEATHER OUTLOOK</span>
+                <h1>Weather Forecast</h1>
+                <p>Review upcoming weather before planning your drying activities.</p>
+            </div>
+            <button id="refreshForecast" class="btn btn-outline">↻ Update Forecast</button>
+        </div>
+
+
+        <div class="panel">
+            <h3 id="forecastTitle">Five-Day Forecast</h3>
+            <p id="forecastSubtitle" class="muted">Choose a location to view forecast data.</p>
+
+            <div id="forecastResult" class="forecast-grid">
+                <div class="empty-state">Forecast information will appear here.</div>
+            </div>
+        </div>
+
+
+        <div class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Temperature Trend</h3>
+                    <p>Forecast temperature throughout the next five days.</p>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="temperatureChart"></canvas>
+            </div>
+        </div>
+
+
+        <div class="panel">
+            <h3>Rainfall Probability</h3>
+            <p class="muted">Forecast rain probability for the selected location.</p>
+            <div class="chart-container">
+                <canvas id="rainChart"></canvas>
+            </div>
+        </div>
+
+        <p class="disclaimer">
+            Forecasts are estimates. Local rainfall, terrain, shade, and farm conditions
+            can differ from weather-grid data.
+        </p>
+
+    </section>
+
+
+
+    <!-- DRYING ANALYSIS -->
+    <section id="analysisSection" class="section">
+
+        <div class="section-heading page-heading">
+            <div>
+                <span class="eyebrow">CROP-SPECIFIC WEATHER GUIDANCE</span>
+                <h1>Solar Drying Analysis</h1>
+                <p>Review weather conditions for your selected agricultural product.</p>
+            </div>
+        </div>
+
+
+        <div class="dashboard-grid">
+
+            <article class="panel">
+                <h3>Choose Agricultural Product</h3>
+
+                <label for="cropSelect">Select crop or product</label>
+                <select id="cropSelect">
+                    <option value="Rice">Rice</option>
+                    <option value="Corn">Corn</option>
+                    <option value="Coffee">Coffee</option>
+                    <option value="Cacao">Cacao</option>
+                    <option value="Coconut">Coconut</option>
+                    <option value="Cassava">Cassava</option>
+                    <option value="Abaca">Abaca</option>
+                    <option value="Fish">Fish</option>
+                </select>
+
+                <label for="dryingMethod">Drying method</label>
+                <select id="dryingMethod">
+                    <option value="open">Open-air sun drying</option>
+                    <option value="covered">Covered solar drying</option>
+                </select>
+
+                <button id="calculateDrying" class="btn btn-primary full-width">
+                    Calculate Drying Suitability
+                </button>
+
+                <p class="hint">
+                    This tool provides preliminary weather guidance, not a guarantee of crop safety or final moisture content.
+                </p>
+            </article>
+
+
+            <article class="panel analysis-result">
+                <span class="eyebrow">WEATHER SUITABILITY RESULT</span>
+                <h3 id="analysisCropName">Rice Drying Analysis</h3>
+
+                <div class="score-circle" id="scoreCircle">
+                    <strong id="suitabilityScore">--</strong>
+                    <span>out of 100</span>
+                </div>
+
+                <h2 id="suitabilityLabel">Waiting for weather data</h2>
+                <p id="suitabilityAdvice" class="muted">
+                    Select a crop and calculate the suitability.
+                </p>
+
+                <div class="progress-track">
+                    <div id="suitabilityProgress" class="progress-fill"></div>
+                </div>
+            </article>
+
+        </div>
+
+
+        <div class="panel">
+            <h3>Weather Factors</h3>
+            <div id="analysisFactors" class="factor-grid">
+                <div class="factor-item"><span>Temperature</span><strong>--</strong></div>
+                <div class="factor-item"><span>Humidity</span><strong>--</strong></div>
+                <div class="factor-item"><span>Cloud cover</span><strong>--</strong></div>
+                <div class="factor-item"><span>Rain probability</span><strong>--</strong></div>
+            </div>
+        </div>
+
+
+        <div class="panel">
+            <h3>Recommended Actions</h3>
+            <div id="dryingRecommendations" class="recommendation-list">
+                <div class="empty-state">Recommendations will appear after analysis.</div>
+            </div>
+        </div>
+
+
+        <p class="disclaimer">
+            Suitability scores are educational screening estimates based on current weather.
+            They are not laboratory measurements or scientifically validated crop-drying standards.
+            Follow appropriate crop-specific post-harvest and food-safety guidance.
+        </p>
+
+    </section>
+
+
+
+    <!-- HISTORY -->
+    <section id="historySection" class="section">
+
+        <div class="section-heading page-heading">
+            <div>
+                <span class="eyebrow">SAVED WEATHER RECORDS</span>
+                <h1>Weather History</h1>
+                <p>Review weather checks saved in this browser.</p>
+            </div>
+
+            <div class="button-row">
+                <button id="exportHistory" class="btn btn-primary">⬇ Export CSV</button>
+                <button id="clearHistory" class="btn btn-danger-outline">Clear History</button>
+            </div>
+        </div>
+
+
+        <div class="panel table-panel">
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date and Time</th>
+                            <th>Location</th>
+                            <th>Temperature</th>
+                            <th>Humidity</th>
+                            <th>Rainfall</th>
+                            <th>Condition</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <tr>
+                            <td colspan="6" class="empty-cell">No weather records yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <p class="hint">History is stored locally in this browser. Clearing browser storage may remove these records.</p>
+
+    </section>
+
+
+
+    <!-- FARMER GUIDE -->
+    <section id="guideSection" class="section">
+
+        <div class="section-heading page-heading">
+            <div>
+                <span class="eyebrow">PRACTICAL FARM INFORMATION</span>
+                <h1>Farmer Guide</h1>
+                <p>Use weather information to support safer post-harvest planning.</p>
+            </div>
+        </div>
+
+
+        <div class="guide-grid">
+
+            <article class="guide-card">
+                <span>01</span>
+                <h3>Check weather first</h3>
+                <p>Review temperature, humidity, cloud cover, wind, and rain probability before starting outdoor drying.</p>
+            </article>
+
+            <article class="guide-card">
+                <span>02</span>
+                <h3>Choose a suitable location</h3>
+                <p>Use the map to identify your barangay and select the actual location of your drying area.</p>
+            </article>
+
+            <article class="guide-card">
+                <span>03</span>
+                <h3>Protect crops from rain</h3>
+                <p>Prepare a clean cover or protected drying area when rain is possible.</p>
+            </article>
+
+            <article class="guide-card">
+                <span>04</span>
+                <h3>Monitor humidity</h3>
+                <p>High humidity can slow drying. Check product condition and use appropriate moisture measurement where available.</p>
+            </article>
+
+            <article class="guide-card">
+                <span>05</span>
+                <h3>Keep drying surfaces clean</h3>
+                <p>Use clean drying mats, trays, or raised surfaces to help protect agricultural products.</p>
+            </article>
+
+            <article class="guide-card">
+                <span>06</span>
+                <h3>Check weather regularly</h3>
+                <p>Weather changes quickly. Refresh the forecast and do not rely on one reading for the entire drying period.</p>
+            </article>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- SETTINGS MODAL -->
+<div id="settingsModal" class="modal hidden">
+    <div class="modal-card">
+
+        <button id="closeSettings" class="modal-close" aria-label="Close settings">×</button>
+
+        <span class="eyebrow">SYSTEM CONFIGURATION</span>
+        <h2>Weather API Settings</h2>
+
+        <p>
+            Enter your OpenWeatherMap API key to activate current weather and forecast features.
+        </p>
+
+        <label for="apiKeyInput">OpenWeatherMap API Key</label>
+        <input id="apiKeyInput" type="password" placeholder="Enter your API key" autocomplete="off">
+
+        <div class="button-row">
+            <button id="saveApiKey" class="btn btn-primary">Save API Key</button>
+            <button id="removeApiKey" class="btn btn-danger-outline">Remove Key</button>
+        </div>
+
+        <p id="apiKeyStatus" class="hint" aria-live="polite"></p>
+
+        <p class="disclaimer">
+            This browser-based version stores the key in local storage.
+            For public deployment, use a backend to protect your API key.
+        </p>
+
+    </div>
+</div>
+
+
+
+<footer>
+    <div class="footer-brand">☀️ BILADTRACK</div>
+    <p>Solar Drying Location and Weather Monitoring System</p>
+    <small>Weather data: OpenWeatherMap | Map data: OpenStreetMap contributors</small>
+    <small>Weather estimates are informational and should be checked against local farm conditions.</small>
+</footer>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
