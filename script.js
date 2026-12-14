@@ -1933,7 +1933,6 @@ getElement("locationSearch")?.addEventListener(
 /* =====================================================
    22. REVERSE GEOCODING
 ===================================================== */
-
 /*
    Identify the barangay or nearby place after
    the farmer clicks the map.
@@ -1949,7 +1948,7 @@ async function reverseGeocodeLocation(lat, lon) {
        FIRST: Photon reverse search.
     */
 
-       
+
     try {
         const photonURL =
             `${CONFIG.photonURL}/reverse` +
