@@ -1,6 +1,5 @@
 
 "use strict";
-
 /* =====================================================
    BILADTRACK - ADVANCED SOLAR DRYING MONITOR
    Weather API: OpenWeatherMap
@@ -94,7 +93,6 @@ const CROP_GUIDE = {
     }
 };
 
-
 /* =====================================================
    2. SYSTEM STATE
 ===================================================== */
@@ -134,11 +132,9 @@ let rainChart = null;
 
 let isLoadingWeather = false;
 
-
 /* =====================================================
    3. DOM HELPERS
 ===================================================== */
-
 const $ = selector => document.querySelector(selector);
 
 const getElement = id => document.getElementById(id);
@@ -152,7 +148,6 @@ function setText(id, value) {
     }
 }
 
-
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => ({
         "&": "&amp;",
@@ -162,7 +157,6 @@ function escapeHTML(value) {
         "'": "&#39;"
     }[character]));
 }
-
 
 function formatNumber(value, decimals = 0) {
     const number = Number(value);
@@ -2280,23 +2274,116 @@ function selectFarmLocation(location) {
    25. SELECTED MAP MARKER
 ===================================================== */
 
+/* =====================================================
+   25. DRAGGABLE SELECTED FARM MARKER
+===================================================== */
+
 function addSelectedMarker() {
+
     if (!map || !selectedLocation) return;
 
+    // Remove previous marker
     if (selectedMarker) {
         map.removeLayer(selectedMarker);
     }
 
-    selectedMarker = L.marker([
-        selectedLocation.lat,
-        selectedLocation.lon
-    ]).addTo(map);
+    // Create draggable marker
+    selectedMarker = L.marker(
+        [
+            selectedLocation.lat,
+            selectedLocation.lon
+        ],
+        {
+            draggable: true,
+            autoPan: true,
+            title: "Drag to your exact crop drying location"
+        }
+    ).addTo(map);
 
+    // Marker popup
     selectedMarker.bindPopup(`
-        <strong>${escapeHTML(selectedLocation.name)}</strong>
-        <br>
-        Your selected drying area.
+        <div style="min-width:180px;">
+            <strong style="color:#176b45;">
+                📍 ${escapeHTML(selectedLocation.name)}
+            </strong>
+
+            <p style="margin:6px 0;">
+                Your selected crop drying area.
+            </p>
+
+            <small>
+                ✋ Drag this marker to adjust your exact location.
+            </small>
+        </div>
     `);
+
+    // Show popup automatically
+    selectedMarker.openPopup();
+
+    // Listen when farmer finishes dragging
+    selectedMarker.on("dragend", async function(event) {
+
+        const marker = event.target;
+
+        const position = marker.getLatLng();
+
+        const lat = position.lat;
+        const lon = position.lng;
+
+        setText(
+            "mapStatus",
+            "📍 Updating your exact drying location..."
+        );
+
+        try {
+
+            // Identify the new barangay or nearby place
+            const location = await reverseGeocodeLocation(
+                lat,
+                lon
+            );
+
+            // Update selected location and save coordinates
+            selectFarmLocation({
+                name: location.name,
+                address: location.address,
+                lat: lat,
+                lon: lon
+            });
+
+            // Keep map centered on the new location
+            map.panTo([lat, lon]);
+
+            setText(
+                "mapStatus",
+                "✅ Drying location successfully updated!"
+            );
+
+            // Refresh weather for the new coordinates
+            await refreshWeather();
+
+        } catch (error) {
+
+            console.error("Marker update error:", error);
+
+            // Preserve the manually selected coordinates
+            selectFarmLocation({
+                name: "Custom Drying Location",
+                address: `${lat.toFixed(6)}, ${lon.toFixed(6)}`,
+                lat: lat,
+                lon: lon
+            });
+
+            setText(
+                "mapStatus",
+                "Location updated. Nearby place identification is unavailable."
+            );
+
+            await refreshWeather();
+        }
+
+    });
+
 }
 
 

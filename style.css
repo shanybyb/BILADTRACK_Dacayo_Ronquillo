@@ -1673,3 +1673,27 @@ select:focus-visible {
     }
 
 }
+
+
+/* ==========================================
+   DRAGGABLE FARM MAP MARKER
+========================================== */
+
+.leaflet-marker-draggable {
+    cursor: grab !important;
+}
+
+.leaflet-marker-draggable:active {
+    cursor: grabbing !important;
+}
+
+/* Marker popup design */
+
+.leaflet-popup-content-wrapper {
+    border-radius: 12px;
+}
+
+.leaflet-popup-content {
+    line-height: 1.6;
+    font-size: 12px;
+}
