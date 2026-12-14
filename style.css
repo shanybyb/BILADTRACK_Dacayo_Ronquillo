@@ -1328,6 +1328,7 @@ td {
    FOOTER
 ========================================== */
 
+
 footer {
     padding: 28px 5%;
     text-align: center;
@@ -1360,6 +1361,7 @@ footer small {
 /* ==========================================
    DARK MODE
 ========================================== */
+
 
 body.dark-mode {
     --bg: #111b16;
@@ -1413,6 +1415,7 @@ body.dark-mode .leaflet-popup-tip {
    TABLET
 ========================================== */
 
+
 @media (max-width: 1050px) {
 
     .topbar {
@@ -1440,9 +1443,11 @@ body.dark-mode .leaflet-popup-tip {
 
 }
 
+
 /* ==========================================
    MOBILE
 ========================================== */
+
 
 @media (max-width: 780px) {
 
