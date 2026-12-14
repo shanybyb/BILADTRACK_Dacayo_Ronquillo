@@ -1816,7 +1816,6 @@ async function searchMapLocation() {
 
                 selectingFarm = true;
 
-
                 /*
                    Remove previous search marker.
                 */
