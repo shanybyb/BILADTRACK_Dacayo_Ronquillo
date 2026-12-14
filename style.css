@@ -1440,7 +1440,6 @@ body.dark-mode .leaflet-popup-tip {
 
 }
 
-
 /* ==========================================
    MOBILE
 ========================================== */
@@ -1585,7 +1584,6 @@ body.dark-mode .leaflet-popup-tip {
 
 }
 
-
 /* ==========================================
    SMALL PHONES
 ========================================== */
@@ -1648,7 +1646,6 @@ body.dark-mode .leaflet-popup-tip {
 
 }
 
-
 /* ==========================================
    ACCESSIBILITY
 ========================================== */
@@ -1661,7 +1658,6 @@ select:focus-visible {
     outline-offset: 3px;
 }
 
-
 @media (prefers-reduced-motion: reduce) {
 
     *,
@@ -1673,7 +1669,6 @@ select:focus-visible {
     }
 
 }
-
 
 /* ==========================================
    DRAGGABLE FARM MAP MARKER
