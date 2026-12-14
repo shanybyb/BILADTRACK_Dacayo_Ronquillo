@@ -1908,7 +1908,6 @@ async function searchMapLocation() {
     }
 }
 
-
 /* Search button */
 
 getElement("searchLocation")?.addEventListener(
