@@ -1929,6 +1929,7 @@ getElement("locationSearch")?.addEventListener(
     }
 );
 
+
 /* =====================================================
    22. REVERSE GEOCODING
 ===================================================== */
@@ -1948,6 +1949,7 @@ async function reverseGeocodeLocation(lat, lon) {
        FIRST: Photon reverse search.
     */
 
+       
     try {
         const photonURL =
             `${CONFIG.photonURL}/reverse` +
