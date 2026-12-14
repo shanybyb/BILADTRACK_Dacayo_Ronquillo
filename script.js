@@ -1916,7 +1916,6 @@ getElement("searchLocation")?.addEventListener(
     searchMapLocation
 );
 
-
 /* Enter key search */
 
 getElement("locationSearch")?.addEventListener(
