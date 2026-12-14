@@ -1930,7 +1930,6 @@ getElement("locationSearch")?.addEventListener(
     }
 );
 
-
 /* =====================================================
    22. REVERSE GEOCODING
 ===================================================== */
@@ -2022,7 +2021,6 @@ async function reverseGeocodeLocation(lat, lon) {
             );
         }
     }
-
 
     return {
         name,
