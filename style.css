@@ -1212,13 +1212,11 @@ td {
     font-size: 12px;
 }
 
-
 .guide-card h3 {
     color: var(--primary);
     font-size: 15px;
     margin-bottom: 8px;
 }
-
 
 .guide-card p {
     color: var(--muted);
