@@ -2034,7 +2034,7 @@ async function reverseGeocodeLocation(lat, lon) {
 
 
 /* =====================================================
-   23. INTERACTIVE MAP
+   23. INTERACTIVE MAP 
 ===================================================== */
 
 function initMap() {
