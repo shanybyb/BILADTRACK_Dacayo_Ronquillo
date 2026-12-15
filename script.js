@@ -8,17 +8,17 @@
    Backup Location Search: Nominatim.
 ===================================================== */
 const CONFIG = {
-    weatherURL: "https://api.openweathermap.org/data/2.5",
+    weatherURL: "https://api.openweathermap.org/data/2.5", //diri gi-save ang main link sa OpenWeatherMap API nga kuhaan og weather data sa app.
 
-    nominatimURL: "https://nominatim.openstreetmap.org",
+    nominatimURL: "https://nominatim.openstreetmap.org", //mao ni ang link sa Nominatim (search engine sa OpenStreetMap) nga gamiton isip backup kon mangita og lugar o coordinates.
 
-    photonURL: "https://photon.komoot.io",
+    photonURL: "https://photon.komoot.io", //mao ni ang link sa Photon, lain nga search API sa OpenStreetMap nga kasagarang gamiton para paspas ang pag-search og lugar.
 
-    apiStorage: "biladtrack_api_key",
-    favoriteStorage: "biladtrack_favorites",
-    historyStorage: "biladtrack_history",
-    selectedStorage: "biladtrack_selected_location",
-    themeStorage: "biladtrack_theme",
+    apiStorage: "biladtrack_api_key", // diri i-save ang API key sa user para sa weather service.
+    favoriteStorage: "biladtrack_favorites", // Diri i-store ang listahan sa mga paborito nga lugar nga gi-save sa user.
+    historyStorage: "biladtrack_history", // Diri i-keep ang record sa mga lugar nga bag-o lang gi-search sa user.
+    selectedStorage: "biladtrack_selected_location", //Nag-save sa current nga lugar nga gipili sa user aron dili mawala bisan i-refresh ang page.
+    themeStorage: "biladtrack_theme", // Light Mode o Dark Mode
 
     refreshInterval: 10 * 60 * 1000,
 
